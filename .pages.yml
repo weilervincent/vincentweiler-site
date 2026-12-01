@@ -250,6 +250,7 @@ content:
     fields:
       - { name: name, label: Nom, type: string }
       - { name: subtitle, label: Sous-titre, type: string }
+      - { name: share_image, label: "Image d'aperçu (quand on partage le lien du site par mail ou message)", type: image }
       - name: background_images
         label: Images de fond (une seule liste, ordinateur + téléphone)
         type: object
