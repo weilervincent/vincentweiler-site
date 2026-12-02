@@ -30,7 +30,7 @@
 		const target = W < 700 ? Math.max(80, W * 0.27) : Math.min(190, Math.max(130, W * 0.115));
 		const hOf = (r) => (W - GAP * (r.length - 1)) / r.reduce((s, it) => s + it.w / it.h, 0);
 		list.querySelectorAll('.gal-rows').forEach((box) => {
-			const gi = +box.dataset.g, grp = DATA[gi], rows = split(grp.items, W / target);
+			const gi = +box.dataset.g, grp = DATA[gi], rows = grp.cols && W >= 700 ? fixed(grp.items, grp.cols) : split(grp.items, W / target);
 			let html = '', n = 0;
 			const img = (it, h) => `<img loading="lazy" decoding="async" src="${it.m}" data-g="${gi}" data-n="${n++}" style="width:${(h * it.w / it.h).toFixed(2)}px;height:${h.toFixed(2)}px" alt="${esc(it.alt || grp.title + ' — ' + grp.credits)}">`;
 			rows.forEach((r) => { const h = Math.floor(hOf(r) * 100) / 100; html += '<div class="gal-row">' + r.map((it) => img(it, h)).join('') + '</div>'; });
@@ -40,6 +40,13 @@
 	// Every row is a full row: the number of rows is chosen from the screen width and the project's
 	// formats (never a photo alone on its row), the photos are shared out evenly between the rows (7 → 4 + 3, never 6 + 1),
 	// then each row is stretched to the full width. No photo is ever left alone at the end of a project.
+	// A project can ask for a set number of photos per row on computer screens ("cols" in photos.json),
+	// e.g. 4:3 frames that look too small at 6 per row. The photos are still shared out evenly.
+	function fixed(items, cols) {
+		const n = items.length, k = Math.max(1, Math.round(n / cols)), base = Math.floor(n / k), extra = n % k, rows = [];
+		for (let r = 0, i = 0; r < k; r++) { const c = base + (r < extra ? 1 : 0); rows.push(items.slice(i, i + c)); i += c; }
+		return rows;
+	}
 	function split(items, perRow) {
 		const n = items.length, total = items.reduce((s, it) => s + it.w / it.h, 0), kmax = Math.max(1, Math.floor(n / 2));
 		// first choice: a number of rows that divides the photos exactly (same count on every row), if the rows stay near the target height
