@@ -485,6 +485,13 @@ function buildGallery() {
 	const src = path.join(ROOT, 'gallery');
 	if (!fs.existsSync(path.join(src, 'photos.json'))) return;
 	copyDir(src, path.join(DIST, 'gallery'));
+	// Same project order as the home page (« All », content/sections/all.yml); projects not listed there keep their place at the end
+	const allOrder = (fs.existsSync(path.join(ROOT, 'content/sections/all.yml')) ? read('content/sections/all.yml').projects || [] : [])
+		.map((e) => path.basename(String(e.project || e), '.yml'));
+	const rank = (slug) => { const i = allOrder.indexOf(slug); return i < 0 ? 1e6 : i; };
+	const photos = JSON.parse(fs.readFileSync(path.join(src, 'photos.json'), 'utf8'));
+	photos.sort((a, b) => rank(a.slug) - rank(b.slug));
+	fs.writeFileSync(path.join(DIST, 'gallery', 'photos.json'), JSON.stringify(photos));
 	const css = `#gallery .page-content{align-items:flex-start;padding:1.5rem}
 .gal{width:100%;line-height:1.25}
 .gal,.gal *{--font-size:1.2rem}
