@@ -223,7 +223,7 @@ html:not(.mobile) .backdrop.wallpaper.only-mobile { display: none !important; }
 }
 .proj-row-m .proj-cap { inset: 0.2rem; --font-size: 2.6rem; }
 .proj-row.is-active img,
-.proj-row:hover img { filter: grayscale(1) brightness(0.2); } /* survol assombri à 80 % (24 nov.) */
+.proj-row:hover img { filter: grayscale(1) brightness(0.1); } /* survol assombri à 90 % (3 déc.) */
 .proj-row.is-active .proj-cap,
 .proj-row:hover .proj-cap { opacity: 1; }
 .proj-row:hover .proj-cap, .proj-row.is-active .proj-cap { pointer-events: auto; }
