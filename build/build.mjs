@@ -1,5 +1,5 @@
 // Builds the static site in dist/ from content/*.yml and media/.
-// Run: npm run build   (Netlify runs it automatically after every change)
+// Run: npm run build   (Cloudflare Pages runs it automatically after every change)
 import fs from 'node:fs';
 import path from 'node:path';
 import yaml from 'js-yaml';
