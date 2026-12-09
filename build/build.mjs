@@ -382,7 +382,7 @@ async function buildSection(name) {
 const WORK_CROP = {
 	lancome: [13, 19, 24.2, 24, 22], prada: [13, 8, 23.2, 15, 27], armani: [10, 11, 23.2, 23, 14],
 	valentino: [5, 12, 23, 8, 13], 'viktor-rolf': [24, 23, 20, 8, 12],
-	diesel: [4, 0, 24, 6, 3],
+	diesel: [4, 6, 24, 24, 15],
 };
 const WORK_CROP_MOBILE = { lancome: 34.7, prada: 33.7, armani: 33.7, valentino: 33.2, 'viktor-rolf': 26, diesel: 30 };
 async function buildWork() {

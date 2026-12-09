@@ -11,7 +11,7 @@ thumbnails:
 - /media/projects/diesel/diesel-03.webp
 - /media/projects/diesel/diesel-04.webp
 - /media/projects/diesel/diesel-05.webp
-mobile_thumbnail: /media/projects/diesel/diesel-09.webp
+mobile_thumbnail: /media/projects/diesel/diesel-01.webp
 blocks:
 - type: video
   url: https://player.mediadelivery.net/embed/819718/aa418865-5f3a-4735-98b6-6f9169de1772
