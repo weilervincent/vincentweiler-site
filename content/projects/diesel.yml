@@ -1,0 +1,32 @@
+title: Diesel
+credits: Social Media Content I Dir. Vincent Weiler
+credits_mobile: Social Media Content I Dir. Vincent Weiler
+section: beauty
+featuring:
+- Dove Cameron
+title_width: 3
+thumbnails:
+- /media/projects/diesel/diesel-01.webp
+- /media/projects/diesel/diesel-02.webp
+- /media/projects/diesel/diesel-03.webp
+- /media/projects/diesel/diesel-04.webp
+- /media/projects/diesel/diesel-05.webp
+mobile_thumbnail: /media/projects/diesel/diesel-09.webp
+blocks:
+- type: video
+  url: https://player.mediadelivery.net/embed/819718/aa418865-5f3a-4735-98b6-6f9169de1772
+  format: '16:9'
+- type: videos
+  columns: 2
+  videos:
+  - url: https://player.mediadelivery.net/embed/819718/dfe1d7ad-d5ed-456e-ac9c-6593b06dd2f5
+    format: '9:16'
+  - url: https://player.mediadelivery.net/embed/819718/ec9f854a-5739-4d27-9d66-df3414bc8bdc
+    format: '9:16'
+  mobile_columns: 1
+- type: slideshow
+  images:
+  - /media/projects/diesel/diesel-06.webp
+  - /media/projects/diesel/diesel-08.webp
+  - /media/projects/diesel/diesel-07.webp
+  on_mobile: slideshow

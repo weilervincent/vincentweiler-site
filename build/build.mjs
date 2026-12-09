@@ -98,12 +98,12 @@ function videoEmbed(url, v = {}) {
 	url = String(url || '').trim();
 	let m;
 	let src = url;
-	if ((m = url.match(/vimeo\.com\/(?:video\/)?(\d+)/i)) && BUNNY[m[1]]) {
+	if (bunnyId(url)) {
 		// hosted on Bunny Stream (library 819718) — the Vimeo URL in content stays as the key
 		const q = new URLSearchParams({ preload: 'true', responsive: 'true' });
 		// toutes les vidéos Bunny démarrent seules, sans le son, en boucle ; le visiteur remet le son avec le bouton du player
 		q.set('autoplay', 'true'); q.set('muted', 'true'); q.set('loop', 'true');
-		src = `https://player.mediadelivery.net/embed/${BUNNY_LIB}/${BUNNY[m[1]]}?${q}`;
+		src = `https://player.mediadelivery.net/embed/${BUNNY_LIB}/${bunnyId(url)}?${q}`;
 	} else if ((m = url.match(/vimeo\.com\/(?:video\/)?(\d+)(?:\/([0-9a-f]+))?/i))) {
 		const h = m[2] || (url.match(/[?&]h=([0-9a-f]+)/i) || [])[1];
 		const q = new URLSearchParams({ badge: '0', autopause: '0' });
@@ -132,6 +132,9 @@ function videoItem(v) {
 const VIDEO_DATE = '2026-11-13';
 const pageVideos = new Map();
 function bunnyId(url) {
+	// lien Bunny direct (vidéo uploadée sans passer par Vimeo) : https://player.mediadelivery.net/embed/819718/<GUID> (ou iframe.mediadelivery.net/play/…)
+	const b = String(url || '').match(/mediadelivery\.net\/(?:embed|play)\/\d+\/([0-9a-f-]{36})/i);
+	if (b) return b[1];
 	const m = String(url || '').match(/vimeo\.com\/(?:video\/)?(\d+)/i);
 	return m && BUNNY[m[1]] ? BUNNY[m[1]] : null;
 }
@@ -379,8 +382,9 @@ async function buildSection(name) {
 const WORK_CROP = {
 	lancome: [13, 19, 24.2, 24, 22], prada: [13, 8, 23.2, 15, 27], armani: [10, 11, 23.2, 23, 14],
 	valentino: [5, 12, 23, 8, 13], 'viktor-rolf': [24, 23, 20, 8, 12],
+	diesel: [15, 15, 25, 15, 12],
 };
-const WORK_CROP_MOBILE = { lancome: 34.7, prada: 33.7, armani: 33.7, valentino: 33.2, 'viktor-rolf': 26 };
+const WORK_CROP_MOBILE = { lancome: 34.7, prada: 33.7, armani: 33.7, valentino: 33.2, 'viktor-rolf': 26, diesel: 30 };
 async function buildWork() {
 	const lists = Object.fromEntries(SECTIONS.map((n) => [n, (sections[n].projects || []).map((it) => projects[slugOf(it.project || it)]).filter(Boolean)]));
 	const interleaved = [];
