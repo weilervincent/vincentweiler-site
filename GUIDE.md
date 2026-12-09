@@ -3,7 +3,7 @@
 ## Comment ça marche
 - Tout le contenu du site (projets, textes, photos) est rangé dans ce dossier, stocké sur **GitHub**.
 - **Pages CMS** (app.pagescms.org) te donne une interface simple pour le modifier : formulaires, glisser-déposer de photos.
-- À chaque enregistrement, **Netlify** reconstruit et met en ligne le site tout seul (environ 1 minute).
+- À chaque enregistrement, **Cloudflare Pages** reconstruit et met en ligne le site tout seul (environ 1 minute).
 
 ## Ajouter un nouveau projet
 1. Pages CMS › **Projets** › *Add an entry*.
