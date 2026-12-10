@@ -121,9 +121,9 @@ function ratio(fmt) {
 	const m = String(fmt || '16:9').match(/([\d.]+)\s*[:/x]\s*([\d.]+)/);
 	return m ? `${m[1]}/${m[2]}` : '16/9';
 }
-function videoItem(v) {
+function videoItem(v, title = 'Video') {
 	if (!v || !v.url) return '';
-	return `<media-item data-ratio="1"><div class="video-frame" style="aspect-ratio:${ratio(v.format)};"><iframe src="${esc(videoEmbed(v.url, v))}" loading="lazy" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="Video"></iframe></div></media-item>`;
+	return `<media-item data-ratio="1"><div class="video-frame" style="aspect-ratio:${ratio(v.format)};"><iframe src="${esc(videoEmbed(v.url, v))}" loading="lazy" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="${esc(title)}"></iframe></div></media-item>`;
 }
 
 // Référencement des vidéos (Google) : une fiche VideoObject par vidéo Bunny, + le sitemap vidéo.
@@ -314,15 +314,19 @@ async function buildProject(p) {
 	let mob = names
 		? `<div style="text-align: left"><b>${esc(p.title)}</b>${names}</div><div style="text-align: left; margin-top: .3rem">${esc(p.credits || '')}</div>` + '<br>\n'
 		: titleRow(nl2br(p.credits_mobile || String(p.credits || '').replace(/\s+I\s+/g, '\n'))) + '<br>\n';
+	// titre de chaque lecteur vidéo = nom du film (accessibilité + référencement), comme dans les données Google
+	const vidUrls = (p.blocks || []).flatMap((b) => ((b.type || b._block) === 'video' ? [b] : (b.type || b._block) === 'videos' ? b.videos || [] : [])).filter((v) => v && v.url).map((v) => v.url);
+	const vName = `${label}${withNames(p)} — Director of Photography Vincent Weiler`;
+	const vTitle = (v) => (vidUrls.length > 1 ? `${vName} — film ${vidUrls.indexOf(v.url) + 1} of ${vidUrls.length}` : vName);
 	for (const b of p.blocks || []) {
 		const type = b.type || b._block;
 		if (type === 'video') {
-			const v = videoItem(b);
+			const v = videoItem(b, vTitle(b));
 			desk += v + '<br><br>\n'; mob += v + '<br>\n';
 		} else if (type === 'videos') {
 			const vids = (b.videos || []).filter((v) => v && v.url);
-			desk += await grid(vids, parseInt(b.columns) || 3, async (v) => videoItem(v)) + '<br>\n';
-			mob += await grid(vids, parseInt(b.mobile_columns) || 1, async (v) => videoItem(v)) + '<br>\n';
+			desk += await grid(vids, parseInt(b.columns) || 3, async (v) => videoItem(v, vTitle(v))) + '<br>\n';
+			mob += await grid(vids, parseInt(b.mobile_columns) || 1, async (v) => videoItem(v, vTitle(v))) + '<br>\n';
 		} else if (type === 'slideshow') {
 			const ss = await slideshow(b.images, { autoplay: b.autoplay !== false, delay: Number(b.seconds_per_image) || 1, speed: 1, type: 'fade', shuffle: !!b.shuffle, nav: 'cursor-zones' });
 			desk += columnSet([{ html: ss }], { gutter: '1rem' }) + '<br>\n';
@@ -475,7 +479,7 @@ async function buildContact() {
 }
 
 async function buildShowreel() {
-	const row = columnSet([{ html: videoItem(showreel.video) }], { gutter: '1.3rem', stack: true });
+	const row = columnSet([{ html: videoItem(showreel.video, 'Showreel — Vincent Weiler, Director of Photography') }], { gutter: '1.3rem', stack: true });
 	const body = headerDesktop() + '<br>\n</div>' + headerMobile({ big: true, nav: true }) + '<br>\n</div>' + (showreel.title ? `<div style="text-align: left">${esc(showreel.title)}</div>` : '') + row;
 	PAGE_URL = '/showreel/';
 	const srDesc = 'Showreel of Vincent Weiler, director of photography / chef opérateur (Paris) — commercials, beauty, fiction.';
