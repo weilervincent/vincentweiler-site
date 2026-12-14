@@ -500,6 +500,8 @@ function buildGallery() {
 	const photos = JSON.parse(fs.readFileSync(path.join(src, 'photos.json'), 'utf8'));
 	photos.sort((a, b) => rank(a.slug) - rank(b.slug));
 	fs.writeFileSync(path.join(DIST, 'gallery', 'photos.json'), JSON.stringify(photos));
+	// Gallery stills in the image sitemap (the page draws them with JS, so Google finds them here too)
+	pageImages.set('/gallery/', new Set(photos.flatMap((g) => g.items.map((it) => '/gallery/' + it.m))));
 	const css = `#gallery .page-content{align-items:flex-start;padding:1.5rem}
 .gal{width:100%;line-height:1.25}
 .gal,.gal *{--font-size:1.2rem}
